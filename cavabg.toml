@@ -1,0 +1,12 @@
+# ~/.config/matugen/templates/cava-bg.toml
+framerate = 60
+bar_count = 30
+gap = 4
+dynamic_colors = false  # Disable internal dynamic colors so Matugen handles it
+
+[colors]
+# Injecting Material You primary & secondary colors into cava-bg
+background = "#00000000" # Keep transparent
+foreground = "{{colors.primary.default.hex}}"
+gradient_start = "{{colors.primary.default.hex}}"
+gradient_end = "{{colors.secondary.default.hex}}"

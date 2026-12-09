@@ -1,0 +1,66 @@
+ [config]
+# Core configuration block
+
+# [templates.kitty]
+# input_path = '~/.config/matugen/templates/kitty.conf'
+# output_path = '~/.config/kitty/matugen-colors.conf'
+
+[templates.cava]
+input_path = '~/.config/matugen/templates/cava'
+output_path = '~/.config/cava/config'
+post_hook = 'pkill -USR1 cava'
+
+[templates.glava]
+input_path = '~/.config/matugen/templates/glava'
+output_path = '~/.config/glava/circle.glsl'
+ post_hook = "sh -c 'pkill glava; glava --desktop &'"
+
+
+[templates.glavabars]
+input_path = '~/.config/matugen/templates/glavabars'
+output_path = '~/.config/glava/radial.glsl'
+# post_hook = "sh -c 'pkill glava; glava --desktop 2> /dev/null'"
+
+[templates.nwg_dock]
+input_path = '~/.config/matugen/templates/nwg-dock-colors.css'
+output_path = '~/.config/nwg-dock-hyprland/colors.css'
+
+[templates.woficolors]
+input_path = '~/.config/matugen/templates/wofi-colors.css'
+output_path = '~/.config/wofi/woficolors.css'
+
+[templates.kitty]
+input_path = '~/.config/matugen/templates/kitty-colors.conf'
+output_path = '~/.config/kitty/current-theme.conf'
+post_hook = "kitty +kitten themes --reload-in=all current-theme"
+
+[templates.hyprlock]
+input_path = "~/.config/matugen/templates/hyprlock.conf"
+output_path = "~/.config/hypr/colors.conf"
+
+[templates.forwlogout]
+input_path = '~/.config/matugen/templates/forwlogout.css'
+output_path = '~/.config/wlogout/colors.css'
+[templates.hyprlandborders]
+input_path = '~/.config/matugen/templates/hyprlandborder.lua'
+output_path = '~/.config/hypr/modules/borders3.lua'
+
+[templates.nwg-drawer]
+input_path = '~/.config/matugen/templates/nwg-drawer.css'
+output_path = '~/.config/nwg-drawer/colors.css'
+post_hook = "~/reload.sh"
+
+[templates.rofi]
+input_path = '~/.config/matugen/templates/rofi.rasi'
+output_path = '~/.config/rofi/colors.rasi'
+post_hook = "noctalia msg config-reload"
+
+[templates.hyprland_lua]
+input_path = "~/.config/matugen/templates/colors.lua"
+output_path = "~/.config/hypr/modules/colors.lua"
+post_hook = "hyprctl reload"
+
+[templates.fastfetch_logo]
+input_path = "~/.config/matugen/templates/recolor-logo.sh"
+output_path = "~/.cache/matugen/recolor-logo.sh"
+post_hook = "bash ~/.cache/matugen/recolor-logo.sh"
