@@ -1,0 +1,28 @@
+hl.config({
+  general = {
+    border_size = 2,
+    col = {
+      active_border = {
+        colors = { '#a2f2d8', '#343b38' },
+        angle = 90
+      },
+      inactive_border = '#343b38',
+    },
+  },
+})
+
+hl.curve("linear", { type = "bezier", points = { {0, 0}, {1, 1} } })
+
+-- 2. Correct Syntax for Animations: Pass a single flat table
+hl.animation({ leaf = "borderangle", enabled = true, speed = 20, bezier = "linear", style = "loop" })
+
+hl.config({
+    decoration = {
+        -- Enable motion blur on moving or resizing windows
+        wobble = {
+            enabled = true,
+         --   samples = 7, -- Number of render samples (1 to 64; higher means clearer blur, but more resource-heavy)
+        },
+        
+    }
+})
