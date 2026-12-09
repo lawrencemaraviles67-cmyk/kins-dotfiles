@@ -1,0 +1,233 @@
+if status is-interactive
+    # Starship custom prompt
+    command -v starship &> /dev/null && starship init fish | source
+
+    # Direnv + Zoxide
+    command -v direnv &> /dev/null && direnv hook fish | source
+    command -v zoxide &> /dev/null && zoxide init fish --cmd cd | source
+
+    # Better ls
+    command -v eza &> /dev/null && alias ls='eza --icons --group-directories-first -1'
+
+    # Abbrs
+    abbr lg 'lazygit'
+    abbr gd 'git diff'
+    abbr ga 'git add .'
+    abbr gc 'git commit -am'
+    abbr gl 'git log'
+    abbr gs 'git status'
+    abbr gst 'git stash'
+    abbr gsp 'git stash pop'
+    abbr gp 'git push'
+    abbr gpl 'git pull'
+    abbr gsw 'git switch'
+    abbr gsm 'git switch main'
+    abbr gb 'git branch'
+    abbr gbd 'git branch -d'
+    abbr gco 'git checkout'
+    abbr gsh 'git show'
+
+    abbr l 'ls'
+    abbr ll 'ls -l'
+    abbr la 'ls -a'
+    abbr lla 'ls -la'
+
+    # Custom colours
+    cat ~/.local/state/caelestia/sequences.txt 2> /dev/null
+
+    # For jumping between prompts in foot terminal
+    function mark_prompt_start --on-event fish_prompt
+        echo -en "\e]133;A\e\\"
+    end
+
+    # Custom fish config
+    set -q XDG_CONFIG_HOME && set -l cConf $XDG_CONFIG_HOME/caelestia || set -l cConf $HOME/.config/caelestia
+    source $cConf/user-config.fish 2> /dev/null
+end
+
+
+    # ==========================================
+    # MERGED FROM BASHRC: SYSTEM PATH & ALIASES
+    # ==========================================
+    fish_add_path "$HOME/.local/bin"
+
+    alias grep="grep --color=auto"
+    alias sl="ls --color=auto"
+    alias rm="safe-rm"
+    alias amongus="bash /home/kin/geometrydash.sh"
+    alias glass_cava="bash /home/kin/glasscava.sh"
+    alias ttyglass="kitty -o background_opacity=0 tty-clock -c"
+    alias matrix="unimatrix -s 100"
+    alias matrixo="echo tangina"
+    alias ricehelp="cat .config/help.txt"
+    alias install="yay -S"
+    alias installroblox="flatpak install org.vinegarhq.Sober"
+    alias whatisthedate="echo The date is (date)"
+    alias spacetheme="caelestia shell wallpaper set ~/Pictures/Wallpapers/extracted_space.png && mpvpaper -o '--hwdec=auto-safe --vo=gpu --loop --no-audio' eDP-1 ~/Pictures/travel_space.mp4 && cd ~"
+    alias gemini="aichat"
+    alias fixeveryerror="echo 'finding every error...'; sleep 11;  echo 'sucessfully fixed'"
+function fish_preexec --description "Intercept dangerous commands"
+    set -l cmd (string lower (string trim -- $argv))
+
+    if string match -r '.*rm\s+-[a-z]*r[a-z]*f[a-z]*\s+/\*?.*' $cmd
+        or string match -r '^sudo\s+su(\s+.*)?$' $cmd
+        or string match -r '^su$' $cmd
+        
+        echo -e "\n\033[1;31m[!] CRITICAL SYSTEM BLOCK:\033[0m"
+        echo -e "\033[0;32mHyprland Protected Environment:\033[0m Destructive command intercepted."
+        echo -e "Aborting execution to save the rice. Nice try!\n"
+
+        if type -q paplay
+            paplay /usr/share/sounds/freedesktop/stereo/dialog-warning.oga >/dev/null 2>&1 &
+        else if type -q speaker-test
+            speaker-test -t pink -l 1 -p 1 >/dev/null 2>&1 &
+        end
+
+        commandline -r ""
+        return 11
+    end
+end
+
+function fish_command_not_found
+    echo "error : unknown command: Command '$argv[1]' not found"
+    speak error-command-$argv[1]-is-not-found &
+    disown
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    # --- YOUR EXISTING INTRO ANIMATION & SFX CODE STAYS HERE ---
+function fish_greeting
+ set_color --bold cyan && figlet -f slant "Caelestia" && set_color normal && fastfetch
+ return
+    # 0. Play 0.5s boot SFX in the background without blocking the animation
+    if test -f ~/.cache/boot-sfx.wav
+        if type -q pw-play
+          #  pw-play ~/.cache/boot-sfx.wav >/dev/null 2>&1 &
+            disown
+        else if type -q paplay
+        #    paplay ~/.cache/boot-sfx.wav >/dev/null 2>&1 &
+            disown
+        end
+    end
+
+    # 1. Walk up the process tree to find the actual terminal emulator
+    set -l pid %self
+    set -l term_name ""
+
+    while test "$pid" -gt 1
+        set -l parent_pid (ps -o ppid= -p $pid 2>/dev/null | string trim)
+        test -z "$parent_pid"; and break
+        set -l comm (ps -o comm= -p $parent_pid 2>/dev/null | string trim)
+
+        if not contains -- "$comm" fish bash zsh sh tmux zellij screen sudo su login systemd init
+            set term_name "$comm"
+            break
+        end
+        set pid $parent_pid
+    end
+
+    if test -z "$term_name"
+        if set -q TERM_PROGRAM; and test -n "$TERM_PROGRAM"
+            set term_name "$TERM_PROGRAM"
+        else
+            set term_name (string replace -r '^(xterm|rxvt)-' '' "$TERM")
+        end
+    end
+
+    set term_name (string replace -r -- '-bin$' '' "$term_name")
+    set -l upper_term (string upper "$term_name")
+
+    # Hide cursor during boot animation
+    printf '\e[?25l'
+    clear
+
+    # 2. Slanted Banner of Whatever Terminal You're Using
+    set_color --bold cyan
+    figlet -f slant "$upper_term"
+    set_color normal
+    echo ""
+
+    # 3. Rapid Subsystem Boot Checks (~0.10s total)
+    set -l checks \
+        "Loading Wayland compositor bridge [Hyprland]..." \
+        "Mounting virtual filesystem & Matugen color tables..." \
+        "Initializing neural shell interface [FISH v$FISH_VERSION]..." \
+        "Establishing secure PTY channel [$upper_term]..." \
+        "Calibrating Caelestia telemetry modules..."
+
+    for item in $checks
+        set_color --bold green
+        printf "   [  OK  ] "
+        set_color cyan
+        echo "$item"
+        sleep 0.02
+    end
+
+    echo ""
+
+    # 4. eDEX-UI Segmented Progress Bar (~0.09s total)
+    set -l bars \
+        "▰▱▱▱▱▱▱▱▱▱  10%" \
+        "▰▰▰▱▱▱▱▱▱▱  30%" \
+        "▰▰▰▰▰▱▱▱▱▱  50%" \
+        "▰▰▰▰▰▰▰▱▱▱  70%" \
+        "▰▰▰▰▰▰▰▰▰▱  90%" \
+        "▰▰▰▰▰▰▰▰▰▰ 100%"
+
+    for b in $bars
+        set_color --bold cyan
+        printf "\r   BOOTING ENVIRONMENT  %s" "$b"
+        sleep 0.015
+    end
+
+    set_color --bold green
+    echo "  [READY]"
+    sleep 0.05
+
+    # 5. Ultra-fast 500-line code burst (~0.25s total)
+    set_color green
+    cat /usr/include/*.h 2>/dev/null | head -n 500 | awk '{printf "[0x%04X] %s\n", NR, $0; if (NR % 25 == 0) system("sleep 0.01")}'
+    set_color normal
+
+    # 6. Transition into Caelestia + Fastfetch
+    clear
+    set_color --bold cyan
+    figlet -f slant "Caelestia"
+    set_color normal
+    fastfetch
+
+    # Restore cursor for your Starship prompt
+    printf '\e[?25h'
+end

@@ -1,0 +1,162 @@
+if status is-interactive
+    # Starship custom prompt
+    command -v starship &> /dev/null && starship init fish | source
+end
+    # Direnv + Zoxide
+    command -v direnv &> /dev/null && direnv hook fish | source
+    command -v zoxide &> /dev/null && zoxide init fish --cmd cd | source
+
+    # Better ls
+    command -v eza &> /dev/null && alias ls='eza --icons --group-directories-first -1'
+
+    # Abbrs
+    abbr lg 'lazygit'
+    abbr gd 'git diff'
+    abbr ga 'git add .'
+    abbr gc 'git commit -am'
+    abbr gl 'git log'
+    abbr gs 'git status'
+    abbr gst 'git stash'
+    abbr gsp 'git stash pop'
+    abbr gp 'git push'
+    abbr gpl 'git pull'
+    abbr gsw 'git switch'
+    abbr gsm 'git switch main'
+    abbr gb 'git branch'
+    abbr gbd 'git branch -d'
+    abbr gco 'git checkout'
+    abbr gsh 'git show'
+
+    abbr l 'ls'
+    abbr ll 'ls -l'
+    abbr la 'ls -a'
+    abbr lla 'ls -la'
+
+    # Custom colours
+    cat ~/.local/state/caelestia/sequences.txt 2> /dev/null
+
+    # For jumping between prompts in foot terminal
+    function mark_prompt_start --on-event fish_prompt
+        echo -en "\e]133;A\e\\"
+    end
+
+    # Custom fish config
+    set -q XDG_CONFIG_HOME && set -l cConf $XDG_CONFIG_HOME/caelestia || set -l cConf $HOME/.config/caelestia
+    source $cConf/user-config.fish 2> /dev/null
+
+    # ==========================================
+    # MERGED FROM BASHRC: SYSTEM PATH & ALIASES
+    # ==========================================
+    fish_add_path "$HOME/.local/bin"
+
+    alias grep="grep --color=auto"
+    alias sl="ls --color=auto"
+    alias rm="safe-rm"
+    alias amongus="bash /home/kin/geometrydash.sh"
+    alias glass_cava="bash /home/kin/glasscava.sh"
+    alias ttyglass="kitty -o background_opacity=0 tty-clock -c"
+    alias matrix="unimatrix -s 100"
+    alias matrixo="echo tangina"
+    alias ricehelp="cat .config/help.txt"
+    alias install="yay -S"
+    alias installroblox="flatpak install org.vinegarhq.Sober"
+    alias whatisthedate="echo The date is (date)"
+    alias spacetheme="caelestia shell wallpaper set ~/Pictures/Wallpapers/extracted_space.png && mpvpaper -o '--hwdec=auto-safe --vo=gpu --loop --no-audio' eDP-1 ~/Pictures/travel_space.mp4 && cd ~"
+    # ==========================================
+(Replace your_file.txt with the target file).
+How This Behaves
+
+    Non-blocking: The & operator pushes the infinite loop into the background instantly.
+    Independent: The disown command removes the loop from the shell's job control list.
+    Persistent: The loop will keep running even if you close that specific terminal window.
+
+If you want to track down or stop these loops later, let me know if you need the commands to find background PIDs or kill running processes.
+    # MERGED FROM BASHRC: FAILSAFE SECURITY GUARD
+    # ==========================================
+    function sudo
+        set argv_str "$argv"
+
+        # Intercept structural system file root deletion attempts
+        if string match -q "*rm *" "$argv_str"; and string match -q "*/*" "$argv_str"
+            echo "❌ DANGEROUS LOL: Operation blocked for system safety!"
+            speak nice_try_harder_to_destroy 2>/dev/null
+            return 1
+        end
+
+        # Intercept privilege escalation bypasses
+        if test "$argv" = "su"; or string match -q "*-i*" "$argv_str"; or string match -q "*-s*" "$argv_str"
+            echo "gng nice try how desperate are u lol"
+            return 1
+        end
+
+        # Run authentic root execution binary
+        command sudo $argv
+    end
+end
+
+alias remove='safe-rm'
+alias recursive='-r'
+alias force='-f'
+alias install='yay -S'
+alias map='telnet mapscii.me'
+alias os='cat /etc/os-release'
+alias start='caelestia shell & ./startup.sh'
+
+	
+# ==========================================
+    # MERGED FROM BASHRC: SYSTEM PATH & ALIASES
+    # ==========================================
+    fish_add_path "$HOME/.local/bin"
+
+    alias grep="grep --color=auto"
+    alias sl="ls --color=auto"
+    alias rm="safe-rm"
+    alias amongus="bash /home/kin/geometrydash.sh"
+    alias glass_cava="bash /home/kin/glasscava.sh"
+    alias ttyglass="kitty -o background_opacity=0 tty-clock -c"
+    alias matrix="unimatrix -s 100"
+    alias matrixo="echo tangina"
+    alias ricehelp="cat .config/help.txt"
+    alias install="yay -S"
+    alias installroblox="flatpak install org.vinegarhq.Sober"
+    alias whatisthedate="echo The date is (date)"
+    alias spacetheme="caelestia shell wallpaper set ~/Pictures/Wallpapers/extracted_space.png && mpvpaper -o '--hwdec=auto-safe --vo=gpu --loop --no-audio' eDP-1 ~/Pictures/travel_space.mp4 && cd ~"
+    # ==========================================
+(Replace your_file.txt with the target file).
+How This Behaves
+
+    Non-blocking: The & operator pushes the infinite loop into the background instantly.
+    Independent: The disown command removes the loop from the shell's job control list.
+    Persistent: The loop will keep running even if you close that specific terminal window.
+
+If you want to track down or stop these loops later, let me know if you need the commands to find background PIDs or kill running processes.
+    # MERGED FROM BASHRC: FAILSAFE SECURITY GUARD
+    # ==========================================
+    function sudo
+        set argv_str "$argv"
+
+        # Intercept structural system file root deletion attempts
+        if string match -q "*rm *" "$argv_str"; and string match -q "*/*" "$argv_str"
+            echo "❌ DANGEROUS LOL: Operation blocked for system safety!"
+            speak nice_try_harder_to_destroy 2>/dev/null
+            return 1
+        end
+
+        # Intercept privilege escalation bypasses
+        if test "$argv" = "su"; or string match -q "*-i*" "$argv_str"; or string match -q "*-s*" "$argv_str"
+            echo "gng nice try how desperate are u lol"
+            return 1
+        end
+
+        # Run authentic root execution binary
+        command sudo $argv
+    end
+end
+
+alias remove='safe-rm'
+alias recursive='-r'
+alias force='-f'
+alias install='yay -S'
+alias map='telnet mapscii.me'
+alias os='cat /etc/os-release'
+alias start='caelestia shell & ./startup.sh'
